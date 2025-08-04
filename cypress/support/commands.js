@@ -51,7 +51,7 @@ Cypress.Commands.add('loginServeRest', (loginData) => {
     })
 })
 
-//Criando usuário
+/* Criando usuário */
 Cypress.Commands.add('creatUser', (loginData) => {
     cy.request({
 
@@ -70,7 +70,5 @@ Cypress.Commands.add('creatUser', (loginData) => {
 
         const token = response.body._id
         return token;
-
     })
 })
-

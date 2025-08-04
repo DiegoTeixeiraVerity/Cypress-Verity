@@ -1,119 +1,150 @@
-# Documentação de Testes Automatizados com Cypress do Serverest
 
-Este projeto contém testes automatizados para a API RESTful do ServeRest, garantindo a validação das operações de usuários. Os testes foram implementados utilizando Cypress, com faker.js para geração dinâmica de dados
+# 📘 Documentação de Testes Automatizados com Cypress do Serverest
 
-## 📝 Dependências
+Este projeto contém testes automatizados para a API RESTful do ServeRest, garantindo a validação das operações de usuários. Os testes foram implementados utilizando Cypress, com faker.js para geração dinâmica de dados, e relatório gerado com Mochawesome.
 
-- Node 22.14.0
-- Cypress 14.2.0
-- npm ou yarn
-- Faker.js
-- mocha 11.1.0
+---
 
-## 📝 Passos
+## 📦 Dependências
 
-1. Clone do repositório:
-    ```
-    git clone git@github.com:strMarlon/Cypress-Verity.git
-    ```
+- Node 22.14.0  
+- Cypress 14.2.0  
+- npm ou yarn  
+- Faker.js  
+- Mochawesome 7.1.3  
+- mochawesome-merge  
+- mochawesome-report-generator  
+
+---
+
+## 🚀 Passos para execução
+
+1. Clone o repositório:
+   ```bash
+   git clone ""
+   ```
 
 2. Entre no diretório do projeto:
-    ```
-    cd seu-projeto
-    ```
+   ```bash
+   cd Cypress-Verity
+   ```
 
 3. Instale as dependências:
-    ```
-    npm install
-    ```
-## 📝 Estrutura
+   ```bash
+   npm install
+   ```
 
-Segue a explicação da estrutura de pastas e arquivos da raiz do projeto que foi utilizada para a construção do projeto:
+---
 
-* [cypress]: Contém os arquivos de testes e configuração do Cypress.
+## 📁 Estrutura do Projeto
 
-* [E2E]: Armazena os testes para os diferentes fluxos da API.
+- `cypress/`: Contém os arquivos de testes e suporte do Cypress.
+- `cypress/e2e/`: Testes organizados por cenários positivos e negativos.
+- `cypress/fixtures/`: Dados estáticos e mocks utilizados nos testes.
+- `cypress/support/`: Comandos personalizados e configurações globais.
+- `cypress/reports/`: Relatórios gerados pelo Mochawesome.
 
-* [fixtures]: Contém dados de exemplo e configurações para as requisições.
+---
 
-* [support]: Funções e comandos reutilizáveis.
-
-
-## 🧪 Casos de Testes Positivos 
+## ✅ Casos de Testes Positivos
 
 ### CT01 - Retorna uma lista de todos os usuários
-- ✅ **Objetivo**: Verificar se a API retorna a lista de todos os usuários corretamente.
-- 🔹 **Entrada**: Requisição GET sem parâmetros adicionais.
-- 🔹 **Saída Esperada**: 
-  - Status 200.
-  - A resposta deve conter as propriedades `quantidade` e `usuarios`.
+- **Objetivo**: Verificar se a API retorna corretamente todos os usuários.
+- **Entrada**: Requisição `GET /usuarios`.
+- **Saída Esperada**: Status 200 e propriedades `quantidade` e `usuarios`.
 
 ### CT02 - Retorna os detalhes de um usuário específico
-- ✅ **Objetivo**: Verificar se a API retorna corretamente os detalhes de um usuário específico.
-- 🔹 **Entrada**: Requisição GET com o ID do usuário.
-- 🔹 **Saída Esperada**: 
-  - Status 200.
-  - A resposta deve conter as propriedades `nome`, `email`, `password`, `administrador`, e `_id`.
+- **Objetivo**: Validar a resposta da API ao buscar um usuário por ID.
+- **Entrada**: Requisição `GET /usuarios/:id`.
+- **Saída Esperada**: Status 200 e propriedades `nome`, `email`, `password`, `administrador` e `_id`.
 
 ### CT03 - Atualiza as informações do usuário criado
-- ✅ **Objetivo**: Verificar se a API permite atualizar as informações de um usuário criado.
-- 🔹 **Entrada**: Requisição PUT com dados válidos.
-  - Nome: "Fulano 123 Silva"
-  - Email: Gerado dinamicamente com `faker.internet.email()`
-  - Senha: "teste123"
-  - Administrador: "true"
-- 🔹 **Saída Esperada**: 
-  - Status 200.
-  - Mensagem: `'Registro alterado com sucesso'`.
+- **Objetivo**: Validar a atualização dos dados de um usuário.
+- **Entrada**: Requisição `PUT /usuarios/:id` com dados válidos.
+- **Saída Esperada**: Status 200 e mensagem `'Registro alterado com sucesso'`.
 
 ### CT04 - Exclui o usuário criado
-- ✅ **Objetivo**: Verificar se a API exclui o usuário corretamente.
-- 🔹 **Entrada**: Requisição DELETE com o ID do usuário.
-- 🔹 **Saída Esperada**: 
-  - Status 200.
-  - Mensagem indicando a exclusão do usuário (não especificada no código).
+- **Objetivo**: Verificar a exclusão correta de um usuário.
+- **Entrada**: Requisição `DELETE /usuarios/:id`.
+- **Saída Esperada**: Status 200 e confirmação da exclusão.
 
+---
 
-## 🧪 Casos de Testes Negativos
+## ❌ Casos de Testes Negativos
 
+### CT05 - Criar usuário com e-mail já cadastrado
+- **Objetivo**: Verificar tratamento de e-mail duplicado.
+- **Entrada**: E-mail já existente (`Diego@QA.com.br`).
+- **Saída Esperada**: Status 400 e mensagem `"Este email já está sendo usado"`.
 
-### CT01 - Criar usuário com e-mail já cadastrado
-- ✅ **Objetivo**: Verificar se a API impede a criação de um usuário com um email já existente.
-- 🔹 **Entrada**: Email já cadastrado (`Marlon@QA.com.br`)
-- 🔹 **Saída Esperada**: Status `400` com a mensagem "Este email já está sendo usado".
+### CT06 - Buscar usuário com ID inválido
+- **Objetivo**: Validar retorno ao buscar um ID inexistente.
+- **Entrada**: ID inválido (`testeDiego`).
+- **Saída Esperada**: Status 400 e mensagem `"Usuário não encontrado"`.
 
-### CT02 - Buscar usuário com ID inválido
-- ✅ **Objetivo**: Verificar a resposta da API ao buscar um usuário inexistente.
-- 🔹 **Entrada**: ID inválido (`1234`)
-- 🔹 **Saída Esperada**: Status `400` com a mensagem "Usuário não encontrado".
+### CT07 - Atualizar usuário sem ID na URL
+- **Objetivo**: Verificar erro ao tentar atualizar sem especificar o ID.
+- **Entrada**: Requisição `PUT /usuarios/` (sem ID).
+- **Saída Esperada**: Status 405 e erro de método não permitido.
 
-### CT03 - Atualizar usuário inexistente sem passar o ID
-- ✅ **Objetivo**: Validar que a API retorna erro ao tentar atualizar um usuário sem um ID específico.
-- 🔹 **Entrada**: Requisição `PUT /usuarios/` sem ID.
-- 🔹 **Saída Esperada**: Status `405` e erro informando que a operação não é permitida.
+### CT08 - Excluir usuário inexistente
+- **Objetivo**: Validar resposta ao tentar excluir um usuário inválido.
+- **Entrada**: ID inválido (`Diego123`).
+- **Saída Esperada**: Status 200 e mensagem `"Nenhum registro excluído"`.
 
-### CT04 - Excluir usuário inexistente
-- ✅ **Objetivo**: Testar se a API responde corretamente ao tentar excluir um usuário inexistente.
-- 🔹 **Entrada**: ID inválido (`123adasdwq`)
-- 🔹 **Saída Esperada**: Status `200` com a mensagem "Nenhum registro excluído".
+### CT09 - Criar usuário com campo obrigatório ausente
+- **Objetivo**: Verificar se a API retorna erro ao omitir campos obrigatórios.
+- **Entrada**: Requisição sem campo `email`.
+- **Saída Esperada**: Status 400 e mensagem `"email é obrigatório"`.
 
-### CT05 - Criar usuário com campo obrigatório ausente
-- ✅ **Objetivo**: Validar que a API retorna erro quando um campo obrigatório está ausente.
-- 🔹 **Entrada**: Corpo da requisição sem o campo `email`.
-- 🔹 **Saída Esperada**: Status `400` com a mensagem "email é obrigatório".
+---
 
+## 🧪 Execução dos Testes
 
-## 📝 Rodando os testes
+- Para executar os testes em modo headless:
+  ```bash
+  npx cypress run
+  ```
 
-- Executar todos os testes em modo headless (sem interface):
-    ```
-    npx cypress run ou npm cypress run
-    ```
-- Executar os testes no modo interativo:
-    ```
-    npx cypress open
-    ```
+- Para executar os testes com a interface interativa:
+  ```bash
+  npx cypress open
+  ```
 
-## 📝 Pipeline CI/CD
+---
 
-Este projeto usa o GitHub CI para automação dos testes. A configuração do pipeline está no arquivo cypress.yml.
+## 📊 Relatório com Mochawesome
+
+Após a execução com `npx cypress run`, os relatórios serão gerados em:
+
+```
+cypress/reports/mochawesome/
+```
+
+### Para juntar todos os arquivos JSON e gerar um relatório final:
+
+```bash
+npx mochawesome-merge cypress/reports/mochawesome/*.json | npx mochawesome-report-generator --reportDir cypress/reports/final-report --reportTitle "Resumo Final dos Testes"
+```
+
+---
+
+## 🛠️ Scripts no `package.json`
+
+Você pode adicionar os scripts abaixo para facilitar:
+
+```json
+"scripts": {
+  "test": "cypress run",
+  "report": "npx mochawesome-merge cypress/reports/mochawesome/*.json | npx mochawesome-report-generator --reportDir cypress/reports/final-report --reportTitle 'Resumo Final dos Testes'"
+}
+```
+---
+
+## 🔁 CI/CD com GitHub Actions
+
+Este projeto utiliza GitHub Actions para execução automática dos testes. A configuração está no arquivo:
+
+```
+.github/workflows/cypress.yml
+```

@@ -1,4 +1,4 @@
-name: Cypress Test Automation
+name: Cypress Automation API
 
 on:
   push:
@@ -13,23 +13,19 @@ jobs:
     runs-on: ubuntu-latest  
 
     steps:
-      # Baixar o código do repositório
       - name: Checkout repository
         uses: actions/checkout@v2
 
-      # Configurar Node.js
       - name: Set up Node.js
         uses: actions/setup-node@v2
         with:
           node-version: '16'  
 
-      # Instalar as dependências do projeto
       - name: Install dependencies
         run: |
           npm install
           npm install cypress
 
-      # Executar os testes com Cypress (incluindo os arquivos 'arquivo1' e 'arquivo2')
       - name: Run Cypress tests
         run: |
-          npx cypress run --spec "cypress/e2e/api/validateScenarioPositive.cy.js,cypress/e2e/api/validateScenarioNegative.cy.js"
+          npx cypress run --spec "cypress/e2e/validacaotesteapi.cy.js"
